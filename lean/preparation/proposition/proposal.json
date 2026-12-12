@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f\\in\\mathbb{Z}[X]$ be nonconstant",
+      "id": "univariate-integer-polynomial",
+      "lean_fragment": "∀ f : Polynomial ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be nonconstant",
+      "id": "positive-degree",
+      "lean_fragment": "0 < f.natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "irreducible in $\\mathbb{Z}[X]$",
+      "id": "irreducibility",
+      "lean_fragment": "Irreducible f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have positive leading coefficient",
+      "id": "positive-leading-coefficient",
+      "lean_fragment": "0 < f.leadingCoeff",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $f$ has no fixed prime divisor. That is, for every prime $p$, some positive integer $m$ satisfies $p\\nmid f(m)$.",
+      "id": "no-fixed-prime-divisor",
+      "lean_fragment": "(∀ p : ℕ, Nat.Prime p → ∃ m : ℕ, 0 < m ∧ ¬ ((p : ℤ) ∣ f.eval (m : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for infinitely many positive integers $n$?",
+      "id": "infinitely-many-positive-inputs",
+      "lean_fragment": "Set.Infinite {n : ℕ | 0 < n ∧ 0 < f.eval (n : ℤ) ∧ Nat.Prime (f.eval (n : ℤ)).natAbs}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is $f(n)$ a positive prime",
+      "id": "positive-prime-values",
+      "lean_fragment": "0 < f.eval (n : ℤ) ∧ Nat.Prime (f.eval (n : ℤ)).natAbs",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d670ab11f697201a6c7fa04cd34a8bedbfdb264",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the conjecture for one variable and spells out the condition that for each prime some positive input gives a value indivisible by that prime.",
+      "credit": "Viktor Bunyakovsky stated the conjecture in his memoir read in 1854 and published in 1857. Dirichlet's theorem settles the linear case. Alexei Skorobogatov and Efthymios Sofos proved that a family of density one has a prime value when polynomials are ordered by coefficient height. Tim Browning, Efthymios Sofos and Joni Teräväinen proved estimates averaged over families of polynomials.",
+      "motivation": "An irreducible polynomial can still give values that are all divisible by the same prime. The conjecture asks whether removing that obstruction forces infinitely many prime values, even for a polynomial as simple as one plus a square.",
+      "statement": "For every polynomial $f$ satisfying the hypotheses, is $f(n)$ a positive prime for infinitely many positive integers $n$?",
+      "title": "Bunyakovsky conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 陈述固定了单变量猜想，并把无固定素因子写成逐个素数检验的条件。对每个素数，都要有一个正整数输入，使这个素数不整除所得的值。",
+      "credit": "维克托·布尼亚科夫斯基在一八五四年宣读、一八五七年发表的论文中提出这个猜想。狄利克雷定理解决了一次情形。阿列克谢·斯科罗博加托夫与埃夫西米奥斯·索福斯证明，按系数高度排序，密度为一的多项式至少取到一次素数值。蒂姆·布朗宁、埃夫西米奥斯·索福斯与约尼·泰拉韦宁证明了多项式族的平均估计。",
+      "motivation": "不可约多项式的所有取值仍可能被同一个素数整除。这个猜想问，排除这种障碍后，一个多项式是否必有无穷多个素数值。平方加一也在这个问题的范围内。",
+      "statement": "对每个满足下列假设的多项式 $f$，是否有无穷多个正整数 $n$ 使 $f(n)$ 是正素数？",
+      "title": "布尼亚科夫斯基猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195541-2CE5-BunyakovskyConjecture",
+  "review_scope": {
+    "boundary_cases": "Zero and constants are excluded by degree. Zero and one fail prime output, negative outputs fail positivity, and initial nonpositive values remain compatible with positive leading coefficient. The source's even polynomial example fails the fixed-divisor test despite having primitive coefficients.",
+    "correspondence": {
+      "conclusion": "Both frozen languages and the Lean target ask for infinitely many positive integer inputs at which the polynomial itself takes a positive prime value.",
+      "correspondence": "Coefficient primitivity follows from the value condition and permits Gauss's lemma. Residues account for positive local witnesses. Eventual positivity and the finiteness of individual value fibres account for the sign and infinitude conventions. The argument in the audit covers the normalized integer-valued form over the rationals.",
+      "definitions": "No. 1 on printed pages 307–308 starts with integer coefficients after removing their common factor, distinguishes rational polynomial factors from common numerical divisors of all integer values, and uses indivisible for the absence of both kinds of divisibility.",
+      "hypotheses": "Both frozen languages specify nonconstant integer polynomials, irreducibility in the integer polynomial ring, positive leading coefficient, and the existence of a positive nondivisibility witness for each prime.",
+      "reviewer": "site-review-iII1ViFNdiEJbHRkx8DXtg4m20qA7UEYXXFMtFJONSk",
+      "scope": "The reviewed proposition is the univariate Bunyakovsky conjecture in no. 10. The adjacent assertion with several indeterminates is a distinct claim.",
+      "source_statement": "In no. 10 on printed page 328, Bunyakovsky extends the arithmetic progression prime assertion to the displayed univariate polynomial of arbitrary degree when it is indivisible in the sense of no. 1. He then states a separate claim for several variables."
+    },
+    "dependencies": "The frozen source imports Mathlib. The fixed Formal Conjectures declaration is a comparison of statement scope and has a sorry body. The Mathlib Dirichlet theorem at 0df444a360eaa60ab8c11dca51a86af692955474 supplies the degree-one case by applying it to the modulus and residue determined by the two coefficients. KaTeX 0.19.1 rendered all eighteen formula occurrences in the two frozen statements and hypotheses.",
+    "domains": "The polynomial and the evaluated values are over the integers. The prime indices and the local and conclusion inputs are naturals, and the local and conclusion input predicates both require strict positivity.",
+    "nonvacuity": "X is admissible and the prime inputs give prime values. X squared plus one is admissible since substituting a prime p gives a value congruent to one modulo p, and its irreducibility follows from having no rational root.",
+    "preparer": "site-publication-3d670ab11f697201a6c7fa04cd34a8bedbfdb264",
+    "reviewer": "site-review-iII1ViFNdiEJbHRkx8DXtg4m20qA7UEYXXFMtFJONSk",
+    "source_sha256": "ba1d9754f20b8aeea74ec06c46a02af1e4d345b1a1cbb0323be70c0afb1b83ed",
+    "target_digest": "5a9aeb0bdea263bb7874e8963c6c932b7cedb4d85dd11718509ac8bfff8159df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Viktor Bunyakovsky"
+    ],
+    "locator": "V. Bouniakowsky, sixth series, volume VI, 1857, no. 10, p. 328. The preceding definition of indivisible is in no. 1, pp. 307–308.",
+    "path": "README.md",
+    "prior_credit": "Viktor Bunyakovsky stated the conjecture in the memoir read in 1854 and published in 1857. Johann Peter Gustav Lejeune Dirichlet’s theorem settles the linear case. Skorobogatov and Sofos proved a density-one result for prime representation. Browning, Sofos and Teräväinen proved averaged estimates for prime values of polynomials.",
+    "revision": "3d670ab11f697201a6c7fa04cd34a8bedbfdb264",
+    "sha256": "ba1d9754f20b8aeea74ec06c46a02af1e4d345b1a1cbb0323be70c0afb1b83ed"
+  },
+  "source_digest": "ba1d9754f20b8aeea74ec06c46a02af1e4d345b1a1cbb0323be70c0afb1b83ed",
+  "sources": {
+    "README.md": {
+      "sha256": "ba1d9754f20b8aeea74ec06c46a02af1e4d345b1a1cbb0323be70c0afb1b83ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ f : Polynomial ℤ,\n  0 < f.natDegree →\n  Irreducible f →\n  0 < f.leadingCoeff →\n  (∀ p : ℕ, Nat.Prime p → ∃ m : ℕ, 0 < m ∧ ¬ ((p : ℤ) ∣ f.eval (m : ℤ))) →\n  Set.Infinite {n : ℕ | 0 < n ∧ 0 < f.eval (n : ℤ) ∧ Nat.Prime (f.eval (n : ℤ)).natAbs}\n)\n",
+    "state": "preparing",
+    "target_digest": "5a9aeb0bdea263bb7874e8963c6c932b7cedb4d85dd11718509ac8bfff8159df"
+  },
+  "target_id": "proposition"
+}

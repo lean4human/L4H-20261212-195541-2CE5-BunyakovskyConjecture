@@ -24,6 +24,30 @@
           "value": "这一目标涵盖每个符合条件的单变量整系数多项式，并明确写出逐素数的局部条件，便于核对证明或反例是否回答原猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and constants are excluded by degree. Zero and one fail prime output, negative outputs fail positivity, and initial nonpositive values remain compatible with positive leading coefficient. The source's even polynomial example fails the fixed-divisor test despite having primitive coefficients.",
+        "correspondence": {
+          "conclusion": "Both frozen languages and the Lean target ask for infinitely many positive integer inputs at which the polynomial itself takes a positive prime value.",
+          "correspondence": "Coefficient primitivity follows from the value condition and permits Gauss's lemma. Residues account for positive local witnesses. Eventual positivity and the finiteness of individual value fibres account for the sign and infinitude conventions. The argument in the audit covers the normalized integer-valued form over the rationals.",
+          "definitions": "No. 1 on printed pages 307–308 starts with integer coefficients after removing their common factor, distinguishes rational polynomial factors from common numerical divisors of all integer values, and uses indivisible for the absence of both kinds of divisibility.",
+          "hypotheses": "Both frozen languages specify nonconstant integer polynomials, irreducibility in the integer polynomial ring, positive leading coefficient, and the existence of a positive nondivisibility witness for each prime.",
+          "reviewer": "site-review-iII1ViFNdiEJbHRkx8DXtg4m20qA7UEYXXFMtFJONSk",
+          "scope": "The reviewed proposition is the univariate Bunyakovsky conjecture in no. 10. The adjacent assertion with several indeterminates is a distinct claim.",
+          "source_statement": "In no. 10 on printed page 328, Bunyakovsky extends the arithmetic progression prime assertion to the displayed univariate polynomial of arbitrary degree when it is indivisible in the sense of no. 1. He then states a separate claim for several variables."
+        },
+        "dependencies": "The frozen source imports Mathlib. The fixed Formal Conjectures declaration is a comparison of statement scope and has a sorry body. The Mathlib Dirichlet theorem at 0df444a360eaa60ab8c11dca51a86af692955474 supplies the degree-one case by applying it to the modulus and residue determined by the two coefficients. KaTeX 0.19.1 rendered all eighteen formula occurrences in the two frozen statements and hypotheses.",
+        "domains": "The polynomial and the evaluated values are over the integers. The prime indices and the local and conclusion inputs are naturals, and the local and conclusion input predicates both require strict positivity.",
+        "evidence": {
+          "audit_sha256": "1700cea97fb5bf2b103cd089f92c6484b4376f92990526aaa080461626a77bfd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd723473afbf9193cada108cd9d670cdf5e5bf8662f958956e4a4f6fa880a85a"
+        },
+        "nonvacuity": "X is admissible and the prime inputs give prime values. X squared plus one is admissible since substituting a prime p gives a value congruent to one modulo p, and its irreducibility follows from having no rational root.",
+        "preparer": "site-publication-3d670ab11f697201a6c7fa04cd34a8bedbfdb264",
+        "reviewer": "site-review-iII1ViFNdiEJbHRkx8DXtg4m20qA7UEYXXFMtFJONSk",
+        "source_sha256": "ba1d9754f20b8aeea74ec06c46a02af1e4d345b1a1cbb0323be70c0afb1b83ed",
+        "target_digest": "5a9aeb0bdea263bb7874e8963c6c932b7cedb4d85dd11718509ac8bfff8159df"
+      },
       "source": {
         "authors": [
           "Viktor Bunyakovsky"
@@ -34,7 +58,7 @@
         "revision": "3d670ab11f697201a6c7fa04cd34a8bedbfdb264",
         "sha256": "ba1d9754f20b8aeea74ec06c46a02af1e4d345b1a1cbb0323be70c0afb1b83ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a9aeb0bdea263bb7874e8963c6c932b7cedb4d85dd11718509ac8bfff8159df"
     }
   }
