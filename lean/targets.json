@@ -31,8 +31,8 @@
         "locator": "V. Bouniakowsky, sixth series, volume VI, 1857, no. 10, p. 328. The preceding definition of indivisible is in no. 1, pp. 307–308.",
         "path": "README.md",
         "prior_credit": "Viktor Bunyakovsky stated the conjecture in the memoir read in 1854 and published in 1857. Johann Peter Gustav Lejeune Dirichlet’s theorem settles the linear case. Skorobogatov and Sofos proved a density-one result for prime representation. Browning, Sofos and Teräväinen proved averaged estimates for prime values of polynomials.",
-        "revision": "984ed0c1d3b8ddcce26766dc1a9e574e9374f959",
-        "sha256": "cde7dd85607924100934673c5fde8c52ce8f3e32c9de9f73f8b8a43964f8a9ff"
+        "revision": "3d670ab11f697201a6c7fa04cd34a8bedbfdb264",
+        "sha256": "ba1d9754f20b8aeea74ec06c46a02af1e4d345b1a1cbb0323be70c0afb1b83ed"
       },
       "state": "preparing",
       "target_digest": "5a9aeb0bdea263bb7874e8963c6c932b7cedb4d85dd11718509ac8bfff8159df"
