@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The integer-valued quotient on printed page 328 can have rational coefficients. By clearing denominators and restricting to a suitable progression, its sign-normalized single-variable form is covered by the reduction in the completeness argument.",
+      "clause": "univariate-integer-polynomial",
+      "conclusion": "Each polynomial satisfying those hypotheses has its own infinite set of prime-producing inputs.",
+      "definitions": "Polynomial ℤ represents finite polynomials in one indeterminate with integer coefficients, with evaluation taking place in the same integer ring.",
+      "dependencies": "The target uses Mathlib's univariate polynomial type over the integers and its evaluation map.",
+      "hypotheses": "The hypotheses are tested separately for each polynomial and include positive degree, irreducibility, positive leading coefficient, and absence of a fixed prime divisor.",
+      "nonvacuity": "The polynomial X belongs to this ring, is admissible, and takes the prime value p at input p for every prime p.",
+      "quantifiers": "The conjecture universally quantifies over one univariate polynomial at a time, with its coefficient ring fixed to the integers.",
+      "scope_and_credit": "Bunyakovsky distinguishes the arbitrary-degree, one-variable assertion on printed page 328 from the separate extension to several variables that follows it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and every constant have natDegree zero, and a polynomial of degree one satisfies the degree inequality.",
+      "clause": "positive-degree",
+      "conclusion": "A fixed output value can occur at only finitely many inputs because subtracting it from a nonconstant polynomial gives a nonzero polynomial.",
+      "definitions": "For a nonzero polynomial, natDegree is the largest exponent with a nonzero coefficient. The zero polynomial has natDegree zero.",
+      "dependencies": "The upstream degree order and the target's natural degree test agree at degree at least one, including in their exclusion of the zero polynomial.",
+      "hypotheses": "The inequality is equivalent to being nonconstant for a univariate integer polynomial.",
+      "nonvacuity": "The polynomial X has degree one, and X squared plus one supplies an admissible example of degree two.",
+      "quantifiers": "The positive-degree assumption holds separately for each polynomial in the universal quantifier, with every positive degree allowed.",
+      "scope_and_credit": "The passage in no. 10 extends the linear case to arbitrary positive degree in one variable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant nonunit factor in twice X is detected by the fixed prime two, even though the polynomial has degree one and is irreducible over the rationals.",
+      "clause": "irreducibility",
+      "conclusion": "If a polynomial factors over the rationals into two positive-degree factors, primitivity gives such a factorization over the integers, and both factors have absolute value greater than one for all sufficiently large positive inputs.",
+      "definitions": "Irreducible requires a nonunit and a unit factor in every factorization. The units of the integer polynomial ring are the constant polynomials one and minus one.",
+      "dependencies": "The Lean predicate is Mathlib's ring irreducibility predicate, and the comparison with the source uses Gauss's lemma.",
+      "hypotheses": "The local nondivisibility condition implies that the coefficients are primitive, since a prime dividing all coefficients divides every value. For positive-degree primitive polynomials, Gauss's lemma identifies integer-polynomial irreducibility with rational-polynomial irreducibility.",
+      "nonvacuity": "The polynomial X squared plus one has no rational root, is primitive, and is irreducible over the integers by Gauss's lemma.",
+      "quantifiers": "Every factorization of the same fixed polynomial in the integer polynomial ring must have a unit factor.",
+      "scope_and_credit": "No. 1 on printed page 307 calls a function irreducible when it is indecomposable into rational factors of lower degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a negative leading coefficient, a nonconstant polynomial is eventually negative on positive inputs and has at most finitely many positive prime values. A positive leading coefficient still allows an initial negative value, as in X minus two at one.",
+      "clause": "positive-leading-coefficient",
+      "conclusion": "The finitely many inputs before eventual positivity can be discarded when identifying prime absolute values with positive prime values.",
+      "definitions": "The leading coefficient is the coefficient of the greatest exponent with a nonzero coefficient and is compared with zero in the integers.",
+      "dependencies": "Mathlib supplies leadingCoeff and the integer order. The eventual sign follows from the highest-degree term.",
+      "hypotheses": "For positive degree, a positive leading coefficient makes the polynomial eventually positive on positive integer inputs. Replacing a polynomial by its negative preserves irreducibility and the fixed-divisor condition.",
+      "nonvacuity": "Both X and X squared plus one have leading coefficient one and satisfy the local condition.",
+      "quantifiers": "The sign restriction applies to the leading coefficient of each polynomial in the universal domain.",
+      "scope_and_credit": "The positive-leading convention makes explicit the sign needed for the positive-input reading of no. 10 and agrees with the modern formulation in Skorobogatov and Sofos, section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial X squared plus X plus two is primitive and irreducible but always even, so the value condition detects an obstruction that coefficient primitivity alone misses.",
+      "clause": "no-fixed-prime-divisor",
+      "conclusion": "If one prime p divides every value, the only possible positive prime output is p itself, which has finitely many preimages for a nonconstant polynomial.",
+      "definitions": "Absence of a fixed prime divisor is equivalent to having greatest common divisor one among all values, because each common divisor greater than one has a prime factor.",
+      "dependencies": "Mathlib tests Nat.Prime and casts p and m to the integers before using integer evaluation and divisibility. The singleton Schinzel condition in the fixed upstream declaration gives the same local test after replacing a possible zero witness by p.",
+      "hypotheses": "For integer coefficients, congruent inputs give congruent values modulo p. Each integer residue has a positive representative, so checking all integer inputs or just positive inputs gives the same condition.",
+      "nonvacuity": "For X squared plus one and any prime p, the positive witness m equal to p gives a value congruent to one modulo p.",
+      "quantifiers": "For every natural prime p there exists a positive integer m, which may depend on p, with nondivisibility in the integers.",
+      "scope_and_credit": "The second form of divisibility on printed pages 307–308 is the existence of a common numerical divisor of all integer values, and the author illustrates it with X squared plus X plus two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If zero is prime-producing for a given polynomial, deleting this one candidate preserves infinitude. The permitted small positive inputs may contribute prime values but do not affect the unbounded conclusion.",
+      "clause": "infinitely-many-positive-inputs",
+      "conclusion": "Above every bound on the input there is a positive integer at which the fixed polynomial takes a positive prime value.",
+      "definitions": "The strict inequality on n excludes zero, and an infinite subset of the naturals has a member above every natural bound.",
+      "dependencies": "Mathlib's Set.Infinite concerns the set defined by the displayed predicate, and the equivalence with distinct values uses the root bound for a nonzero polynomial over the rationals.",
+      "hypotheses": "The degree condition gives finite preimages of individual values. Therefore an infinite set of admissible inputs yields infinitely many distinct prime values, and infinitely many distinct prime values also require infinitely many inputs.",
+      "nonvacuity": "For X, each natural prime is itself a positive input in the set.",
+      "quantifiers": "After fixing any admissible polynomial, the conclusion asserts an infinite set of its positive natural inputs whose values meet the primality predicate.",
+      "scope_and_credit": "On printed page 328, Bunyakovsky asserts infinitely many prime numbers and explicitly discusses inputs starting at one and continuing without bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one fail natural primality, and a negative integer whose absolute value is prime fails the strict positivity test.",
+      "clause": "positive-prime-values",
+      "conclusion": "A member of the target set contributes an actual positive prime value of the polynomial.",
+      "definitions": "The first conjunct requires strict positivity in the integers. On such an integer, natAbs is its corresponding natural number, so Nat.Prime expresses positive primality.",
+      "dependencies": "The frozen target imports Mathlib for integer evaluation, Int.natAbs, and Nat.Prime. The fixed Formal Conjectures statement tests prime absolute values, and the eventual sign supplies the equivalence.",
+      "hypotheses": "Eventual positivity follows from positive degree and a positive leading coefficient, so it aligns the target with sign-insensitive comparisons on all sufficiently large inputs.",
+      "nonvacuity": "For X squared plus one, input one gives the positive prime two. The general claim of infinitely many such inputs remains the conjecture.",
+      "quantifiers": "The value predicate is tested on each input n in the infinite set for the current polynomial.",
+      "scope_and_credit": "Dirichlet's theorem settles the linear case. The checked density-one and averaged results have different quantifiers, and the fixed Formal Conjectures declaration is an open statement with a sorry body.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd723473afbf9193cada108cd9d670cdf5e5bf8662f958956e4a4f6fa880a85a",
+  "repository": "lean4human/L4H-20261212-195541-2CE5-BunyakovskyConjecture",
+  "reviewer_operation": "site-review-iII1ViFNdiEJbHRkx8DXtg4m20qA7UEYXXFMtFJONSk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The scans identify V. Bouniakowsky as the author, 4 August 1854 as the reading date on printed page 305, and 1857 as the imprint of sixth series volume VI. No. 10 begins on printed page 327 and states the arbitrary-degree univariate assertion on printed page 328. The key phrase is “lorsque ce polynôme est indivisible dans le sens que nous avons attaché à ce dernier terme à la fin du n° 1.” No. 1 on printed pages 307–308 starts with integer coefficients stripped of common content and distinguishes rational factorization from the invariant numerical divisor of integer values. Pages 328–329 supply a heuristic that the author presents conditionally and discuss the difficulty of a rigorous proof. The original-conjecture and open-question registrations agree with the text.\n\nNo. 10 also illustrates division by the invariant divisor with the quotient of X to the ninth power minus X cubed plus 2520 by 504. The quotient has rational coefficients and takes integer values. The difference of the ninth and third powers is divisible by eight, nine, and seven for every integer, and the quotient takes the coprime values five and six at one and two. The author's generalization to several variables is a distinct subsequent assertion. The frozen integer-coefficient statement captures the universal univariate assertion, including its sign-normalized integer-valued reading by the following reduction.\n\nFor the rational-coefficient, integer-valued form, let F be an irreducible polynomial over the rationals with positive leading coefficient, integer values on the integers, and no common prime divisor of those values. Choose a positive denominator D so that P = D F has integer coefficients, and set M to D times the product of the distinct primes dividing D. For each prime p dividing D, choose an integer b where F(b) is nonzero modulo p. By the Chinese remainder theorem choose one positive a congruent to the chosen b modulo p to the power v_p(D) + 1 for each such p. The polynomial G(t) = F(a + M t) has integer coefficients because D divides P(a) and all the nonconstant coefficients of P(a + M t) are multiples of M. For each p dividing D, the values of G are congruent to F(a) modulo p, which is congruent to the corresponding F(b) because the congruence for P can be divided by D. For p not dividing D, the map t ↦ a + M t covers every residue modulo p and D is invertible modulo p, so G retains a nondivisible value. Thus G has no fixed prime divisor and is primitive. The nonzero affine substitution preserves degree and irreducibility over the rationals, and Gauss's lemma makes G irreducible over the integers. Its leading coefficient is positive. Infinitely many positive prime inputs for G give infinitely many positive inputs a + M t for F. The converse follows by restricting F to integer coefficients.\n\nThe positive leading coefficient is the modern sign normalization for the statement about positive primes on positive inputs. The original discussion on page 328 explicitly runs the inputs from one upwards. Since every value of a nonconstant polynomial has a finite fibre, infinitely many prime-producing inputs and infinitely many distinct prime values are equivalent.\n\nThe fixed Formal Conjectures declaration at 9bc65daced6ad17f08f3fada894af359ce75c38b uses degree at least one, integer-polynomial irreducibility, positive leading coefficient, and the singleton Schinzel condition. Its witnesses may be zero and its conclusion tests prime absolute values. Shifting a local witness by a positive multiple of its prime preserves nondivisibility. Removing zero and the finitely many inputs with nonpositive values preserves infinitude. An infinite subset of the naturals also gives an infinite subtype and conversely.\n\nIn degree one, write the polynomial as aX + b with a positive. The no-fixed-prime condition says that a and b are coprime, because a common prime divides all values, and a fixed prime divisor divides the difference between consecutive values and hence divides both a and b. Dirichlet's theorem supplies arbitrarily large primes congruent to b modulo a, each of which yields a positive input once it exceeds b. Ismailescu and Lee, arXiv:2501.04851v1, section 1, explicitly record openness beyond degree one and the linear result in their version dated 8 January 2025. Skorobogatov and Sofos, arXiv:2005.02998v3, Theorem 1.1, give one prime value for a density-one family. Browning, Sofos and Teräväinen, arXiv:2212.10373v2, Theorem 1.2, give a finite-range averaged estimate over coefficient cubes. Sofos, arXiv:2606.15698v1, Theorems 1.1 and 1.3, treats averaged representation by values with two or three distinct prime factors. Shiga, arXiv:2602.19861v3, Conjecture 6.1 and Theorem 6.2, states the absolute-value variant and assumes a cubic instance. These references support the saved attribution and background roles.",
+  "source_digest": "ba1d9754f20b8aeea74ec06c46a02af1e4d345b1a1cbb0323be70c0afb1b83ed",
+  "target_id": "proposition"
+}
